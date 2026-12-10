@@ -1,4 +1,4 @@
-# Phase 02: CCNA v1.1 Network Fundamentals & Layer 1 Troubleshooting (Objectives 1.1–1.4)
+# Phase 02: CCNA v1.1 Network Fundamentals & Layer 1 Troubleshooting (Objectives 1.1–1.10)
 
 ![3-Tier Campus Topology](./topology_diagram.png)
 
@@ -35,3 +35,29 @@ This phase covers Cisco CCNA v1.1 Domain 1 objectives (1.1–1.4), focusing on e
    * Identified `up/down` (Layer 1 up / Layer 2 line protocol down) states during mismatched speed/negotiation states and `down/down (disabled)` states prior to port re-enablement.
    * Verified interface duplex/speed status lines (`Full-duplex, 100Mb/s` vs. `Half-duplex, 100Mb/s`) and inspected input/output error counters (`late collisions`, `runts`, `CRC errors`) following extended ICMP ping floods (`repeat 100`). *(Note: Packet Tracer abstracts Layer 1 electrical signaling, keeping physical error counters at `0` while accurately simulating interface state and duplex behavior.)*
 3. **Resolution:** Restored `speed auto` and `duplex auto` across both endpoints, saved running configurations (`write memory`), and verified `up/up` status with 100% ICMP reachability.
+
+---
+
+## Lab 3: IPv6 Modified EUI-64 & Client OS Verification (Objectives 1.9 & 1.10)
+* **Packet Tracer File:** `IPv6_EUI64_ClientVerify.pkt`
+
+![IPv6 EUI-64 Topology](./ipv6_eui64_topology.png)
+
+### Configuration & Architecture Summary
+* **IPv6 Routing Activation:** Enabled `ipv6 unicast-routing` globally on `R1` so the router processes IPv6 traffic, sends Router Advertisements (RAs), and joins the `FF02::2` all-routers multicast group.
+* **Global Unicast & Modified EUI-64:** Configured `2001:DB8:ACAD:1::/64 eui-64` on `GigabitEthernet0/0`. IOS generated the 64-bit host Interface ID by splitting the burned-in MAC address, inserting `FFFE` in the middle, and inverting the 7th (Universal/Local) bit.
+* **Link-Local & Client Verification:** Confirmed `R1` auto-generated a matching `FE80::/10` Link-Local address and verified SLAAC/static IPv6 addressing and gateway reachability on `PC0` via `ipconfig /all` and ICMPv6 `ping`.
+
+### Verification Output
+
+**Router (`R1`) IPv6 Interface & EUI-64 Verification:**
+![Router IPv6 CLI Verification](./ipv6_verification_cli.png)
+
+**Client (`PC0`) IPv6 Configuration & ICMPv6 Ping Verification:**
+![Client PC0 IPv6 Verification](./ipv6_pc0_verification.png)
+
+```ios
+R1# show ipv6 interface brief
+R1# show ipv6 interface GigabitEthernet0/0
+R1# show interface GigabitEthernet0/0 | include bia
+```
