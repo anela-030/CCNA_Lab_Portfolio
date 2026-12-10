@@ -39,7 +39,7 @@ This phase covers Cisco CCNA v1.1 Domain 1 objectives (1.1–1.4), focusing on e
 ---
 
 ## Lab 3: IPv6 Modified EUI-64 & Client OS Verification (Objectives 1.9 & 1.10)
-* **Packet Tracer File:** `IPv6_EUI64_ClientVerify.pkt`
+* **Packet Tracer File:** `Lab-03_IPv6_EUI64_ClientVerify.pkt`
 
 ![IPv6 EUI-64 Topology](./ipv6_eui64_topology.png)
 
