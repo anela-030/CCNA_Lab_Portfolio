@@ -9,7 +9,7 @@ Hands-on network engineering lab repository documenting enterprise switching, ro
 | Phase Folder | CCNA v1.1 Domains | Completed Labs | Key Technologies & Protocols |
 | :--- | :--- | :--- | :--- |
 | **[`Phase02_Network_Fundamentals`](./Phase02_Network_Fundamentals)** | Network Fundamentals, Network Access, IP Connectivity & Security Fundamentals (`1.1–1.10`, `2.1`, `2.7`, `3.1`, `5.6`) | • **Lab 01:** 3-Tier Campus Architecture & PoE Verification (`Lab-01_3Tier_Campus_PoE.pkt`)<br>• **Lab 02:** Layer 1/2 Duplex & Speed Troubleshooting (`Lab-02_Duplex_Speed_Troubleshooting.pkt`)<br>• **Lab 03:** IPv6 EUI-64 Addressing & Client Verification (`Lab-03_IPv6_EUI64_ClientVerify.pkt`)<br>• **Lab 04:** ROAS Inter-VLAN Routing, Segmented WLANs & Extended ACL Isolation (`Lab-04_ROAS_VLAN_WLAN_ACL.pkt`) | 3-Tier Campus Design, PoE/PoE+, Speed/Duplex Remediation, IPv6 EUI-64, 802.1Q VLANs & Trunks, 2.4 GHz Non-Overlapping WLANs (WPA2-PSK), Router-on-a-Stick (ROAS), Named Extended ACLs |
-| **[`Phase-01_Switching_and_Edge`](./Phase-01_Switching_and_Edge)** | Enterprise Switching & Edge Routing | • Early Switching & Edge Routing Topologies | Catalyst Switching, Inter-VLAN Routing, Edge Connectivity |
+| **[`Phase-01_Switching_and_Edge_Security`](./Phase-01_Switching_and_Edge_Security)** | Enterprise Switching & Edge Routing | • Early Switching & Edge Routing Topologies | Catalyst Switching, Inter-VLAN Routing, Edge Connectivity |
 
 *(Additional phase folders for Dynamic Routing / OSPF, Spanning Tree Protocol, NAT/DHCP, and Network Automation will be added as labs are completed.)*
 
