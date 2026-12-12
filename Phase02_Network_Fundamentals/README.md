@@ -61,3 +61,48 @@ R1# show ipv6 interface brief
 R1# show ipv6 interface GigabitEthernet0/0
 R1# show interface GigabitEthernet0/0 | include bia
 ```
+
+
+---
+
+## Lab 4: Router-on-a-Stick (ROAS) Inter-VLAN Routing, Segmented WLANs & Extended ACL Isolation (Objectives 2.1, 2.7, 3.1 & 5.6)
+
+**Packet Tracer File:** `Lab-04_ROAS_VLAN_WLAN_ACL.pkt`
+
+![ROAS VLAN and WLAN Topology](./wlan_roas_topology.png)
+
+### Configuration & Architecture Summary
+* **Layer 2 VLANs & 802.1Q Trunking (`SW1` — Catalyst 2960):** Created `VLAN 10` (`Corp_WLAN`) and `VLAN 20` (`Guest_WLAN`). Configured `Fa0/1` (`switchport mode access`, `switchport access vlan 10`) for `AP1`, `Fa0/2` (`switchport mode access`, `switchport access vlan 20`) for `AP2`, and uplink `Gig0/1` (`switchport mode trunk`, `switchport trunk allowed vlan 10,20`) to `R1`.
+* **Wireless RF Channel Separation & Security (`AP1` & `AP2` — `AP-PT`):** Configured `AP1` (`Corp-WIFI`) on non-overlapping 2.4 GHz **Channel 1** (`2.412 GHz`) and `AP2` (`Guest_WiFi`) on non-overlapping 2.4 GHz **Channel 6** (`2.437 GHz`), both secured with `WPA2-PSK` (AES).
+* **Router-on-a-Stick Inter-VLAN Routing (`R1` — ISR 4321):** Configured 802.1Q subinterfaces `Gig0/0/0.10` (`encapsulation dot1Q 10`, `ip address 192.168.10.1 255.255.255.0`) and `Gig0/0/0.20` (`encapsulation dot1Q 20`, `ip address 192.168.20.1 255.255.255.0`) with `no shutdown` on physical `Gig0/0/0`.
+* **Inbound Extended ACL Isolation (`R1`):** Built named extended ACL `ISOLATE_GUEST` (`deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255`, `permit ip any any`) and bound it **inbound** (`ip access-group ISOLATE_GUEST in`) on `Gig0/0/0.20` to block Guest-to-Corporate traffic at the closest ingress point.
+* **Wireless Endpoints (`Laptop0` & `Laptop1`):** Associated `Laptop0` (`192.168.10.10/24`, GW `192.168.10.1`) to `Corp-WIFI` and `Laptop1` (`192.168.20.10/24`, GW `192.168.20.1`) to `Guest_WiFi`.
+
+### Verification Output
+
+**R1 ROAS Subinterfaces, Routing Table & ACL Hit Counters:**
+![R1 ROAS and ACL Verification CLI](./roas_acl_verification_cli.png)
+
+**Guest Client Gateway Reachability & Cross-VLAN Isolation Ping Tests:**
+![Wireless Isolation Ping Output](./wireless_isolation_ping.png)
+
+```ios
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   unassigned      YES unset  up                    up
+GigabitEthernet0/0/0.10 192.168.10.1   YES manual up                    up
+GigabitEthernet0/0/0.20 192.168.20.1   YES manual up                    up
+
+R1# show ip route
+C    192.168.10.0/24 is directly connected, GigabitEthernet0/0/0.10
+C    192.168.20.0/24 is directly connected, GigabitEthernet0/0/0.20
+
+R1# show access-lists
+Extended IP access list ISOLATE_GUEST
+    10 deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 (4 matches)
+    20 permit ip any any (4 matches)
+
+SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
