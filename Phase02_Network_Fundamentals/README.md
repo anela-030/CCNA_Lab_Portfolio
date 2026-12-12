@@ -3,7 +3,8 @@
 ![3-Tier Campus Topology](./topology_diagram.png)
 
 ## Overview
-This phase covers Cisco CCNA v1.1 Domain 1 objectives (1.1–1.4), focusing on enterprise 3-tier campus architecture, Power over Ethernet (PoE/PoE+) verification, physical cabling standards, and Layer 1/Layer 2 speed and duplex troubleshooting in Cisco Packet Tracer.
+
+This phase covers Cisco CCNA v1.1 Network Fundamentals and Layer 1/Layer 2 Switching & Wireless Access objectives (1.1–1.10, 2.1, 2.7, 3.1, and 5.6), progressing from enterprise 3-tier campus architecture, Power over Ethernet (PoE/PoE+) verification, physical cabling standards, and speed/duplex troubleshooting to IPv6 EUI-64 addressing, 802.1Q VLAN trunking, non-overlapping 2.4 GHz WLAN segmentation, Router-on-a-Stick (ROAS) inter-VLAN routing, and inbound Extended ACL isolation in Cisco Packet Tracer.
 
 ---
 
