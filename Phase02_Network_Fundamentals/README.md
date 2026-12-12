@@ -1,4 +1,4 @@
-# Phase 02: CCNA v1.1 Network Fundamentals & Layer 1 Troubleshooting (Objectives 1.1–1.10)
+# Phase 02: CCNA v1.1 Network Fundamentals, Layer 1/2 Switching & WLAN Segmentation (Objectives 1.1–1.10, 2.1, 2.7, 3.1 & 5.6)
 
 ![3-Tier Campus Topology](./topology_diagram.png)
 
